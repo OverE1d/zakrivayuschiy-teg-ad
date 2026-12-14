@@ -1,1 +1,44 @@
-/* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+/* Все переменные проекта и их изменения в зависимости от ширины экрана */
+
+:root {
+  /* шрифты */
+  --font-main: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "PressStart2P", "Courier New", monospace;
+  --font-weight-card-text: 400;
+  --font-weight-card-title: 785;
+
+  /* цвета */
+  --color-main: #000;
+  --color-surface: #fff;
+  --accent-color: #000;
+  --button-text-color: #fff;
+  --label-stroke-color: #fff;
+  --color-backdrop: rgb(0 0 0 / 75%);
+  --color-page-background: #e7e7e7;
+
+  /* цвета сердца */
+  --contour-color: #000;
+  --animation-fill-color: #f00;
+
+  /* фон страницы: сетка из линий и затемнение вниз */
+  --background-gradient:
+    repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
+    linear-gradient(to bottom, #e7e7e7 0.01%, #1a1a1a 100%);
+
+  /* размеры и рамки */
+  --border-main: 2px solid var(--color-main);
+  --block-width: clamp(320px, 100%, 700px);
+  --floppy-size: 21px;
+
+  /* шапка: значения плавно меняются от 375px до 700px ширины экрана */
+  --header-padding-block: clamp(120px, 2.46vw + 110.8px, 128px);
+  --header-logo-size: clamp(49px, 4.92vw + 30.5px, 65px);
+  --header-caption-size: clamp(14px, 2.77vw + 3.6px, 23px);
+}
+
+@media (width <= 375px) {
+  :root {
+    --floppy-size: 28px;
+  }
+}
